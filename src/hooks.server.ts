@@ -3,7 +3,13 @@ import { building } from '$app/env';
 import { auth } from '#lib/server/auth.js';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { createYaxaHook } from 'yaxa-svelte/seo';
+import { createSecurityHeadersHook } from 'yaxa-svelte/server';
 import { siteConfig } from '#lib/config/site.js';
+
+const handleSecurity = createSecurityHeadersHook({
+	crossOriginOpenerPolicy: 'same-origin-allow-popups',
+	frameOptions: 'SAMEORIGIN'
+});
 
 const handleBetterAuth: Handle = async ({ event, resolve }) => {
 	const session = await auth.api.getSession({ headers: event.request.headers });
@@ -32,4 +38,4 @@ const handleYaxa = createYaxaHook({
 	}
 });
 
-export const handle: Handle = sequence(handleYaxa, handleBetterAuth);
+export const handle: Handle = sequence(handleSecurity, handleYaxa, handleBetterAuth);

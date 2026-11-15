@@ -1,7 +1,7 @@
 <!-- src/lib/components/DeliverabilityDrawer.svelte -->
 <script lang="ts">
 	import { studio } from '#lib/stores/studio.svelte.js';
-	import { Popover, Badge, Button, useDebounce } from 'yaxa-svelte';
+	import { Popover, Badge, Button, useDebounce, Markdown } from 'yaxa-svelte';
 	import {
 		ShieldAlert,
 		AlertTriangle,
@@ -137,7 +137,9 @@
 						{:else}
 							<Info class="mt-0.5 h-4 w-4 shrink-0" />
 						{/if}
-						<span class="leading-relaxed">{flag.message}</span>
+						<div class="min-w-0 flex-1 leading-relaxed">
+							<Markdown content={flag.message} size="sm" />
+						</div>
 					</div>
 				{/each}
 			</div>

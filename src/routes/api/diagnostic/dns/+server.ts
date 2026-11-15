@@ -1,6 +1,7 @@
 // src/routes/api/diagnostic/dns/+server.ts
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
+import { createServerTiming } from 'yaxa-svelte/server';
 
 export interface DnsCheckResult {
 	domain: string;
@@ -48,7 +49,11 @@ async function queryDoh(name: string, type: 'TXT' | 'MX'): Promise<string[]> {
 }
 
 export const POST: RequestHandler = async ({ request }) => {
-	const body = (await request.json().catch(() => null)) as { domain?: string } | null;
+	const timing = createServerTiming();
+
+	const body = (await timing.measure('parse_body', () => request.json().catch(() => null))) as {
+		domain?: string;
+	} | null;
 	const domain = body?.domain
 		?.trim()
 		.toLowerCase()
@@ -74,7 +79,11 @@ export const POST: RequestHandler = async ({ request }) => {
 	};
 
 	// 1. Resolve MX Records
-	const mxRecords = await queryDoh(domain, 'MX');
+	const mxRecords = await timing.measure(
+		'dns_mx',
+		() => queryDoh(domain, 'MX'),
+		'MX DNS Resolution'
+	);
 	if (mxRecords.length > 0) {
 		result.mx = {
 			status: 'pass',
@@ -85,7 +94,11 @@ export const POST: RequestHandler = async ({ request }) => {
 	}
 
 	// 2. Resolve SPF Record
-	const txtRecords = await queryDoh(domain, 'TXT');
+	const txtRecords = await timing.measure(
+		'dns_spf',
+		() => queryDoh(domain, 'TXT'),
+		'SPF DNS Resolution'
+	);
 	const spfRecord = txtRecords.find((r) => r.startsWith('v=spf1'));
 	if (spfRecord) {
 		result.spf.record = spfRecord;
@@ -101,7 +114,11 @@ export const POST: RequestHandler = async ({ request }) => {
 	}
 
 	// 3. Resolve DMARC Record
-	const dmarcRecords = await queryDoh(`_dmarc.${domain}`, 'TXT');
+	const dmarcRecords = await timing.measure(
+		'dns_dmarc',
+		() => queryDoh(`_dmarc.${domain}`, 'TXT'),
+		'DMARC DNS Resolution'
+	);
 	const dmarcRecord = dmarcRecords.find((r) => r.startsWith('v=DMARC1'));
 	if (dmarcRecord) {
 		result.dmarc.record = dmarcRecord;
@@ -123,7 +140,11 @@ export const POST: RequestHandler = async ({ request }) => {
 		return dkimTxt ? { selector: sel, record: dkimTxt } : null;
 	});
 
-	const dkimResults = await Promise.all(dkimQueries);
+	const dkimResults = await timing.measure(
+		'dns_dkim',
+		() => Promise.all(dkimQueries),
+		'DKIM Probing'
+	);
 	const foundDkim = dkimResults.find(
 		(res): res is { selector: string; record: string } => res !== null
 	);
@@ -138,5 +159,8 @@ export const POST: RequestHandler = async ({ request }) => {
 		result.score += 25;
 	}
 
-	return Response.json(result);
+	const serverTiming = timing.toHeader();
+	return Response.json(result, {
+		headers: serverTiming ? { 'Server-Timing': serverTiming } : undefined
+	});
 };

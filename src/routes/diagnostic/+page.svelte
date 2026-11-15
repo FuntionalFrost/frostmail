@@ -9,7 +9,8 @@
 		Skeleton,
 		DonutChart,
 		useClipboard,
-		toast
+		toast,
+		Markdown
 	} from 'yaxa-svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { Wrench, Globe, Search, Check, Copy } from '@lucide/svelte';
@@ -287,9 +288,20 @@ Audited with FrostMail: https://frostmail-sepia.vercel.app/diagnostic`;
 								{scanResult.mx.status.toUpperCase()}
 							</Badge>
 						</div>
-						<p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-							{scanResult.mx.message}
-						</p>
+						<div class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+							<Markdown content={scanResult.mx.message} size="sm" />
+						</div>
+						{#if scanResult.mx.records.length > 0}
+							<div class="mt-2 space-y-1">
+								{#each scanResult.mx.records.slice(0, 2) as mx (mx)}
+									<div
+										class="rounded bg-neutral-100 px-2 py-1 font-mono text-[11px] text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+									>
+										{mx}
+									</div>
+								{/each}
+							</div>
+						{/if}
 					</div>
 
 					<!-- SPF -->
@@ -304,9 +316,16 @@ Audited with FrostMail: https://frostmail-sepia.vercel.app/diagnostic`;
 								{scanResult.spf.status.toUpperCase()}
 							</Badge>
 						</div>
-						<p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-							{scanResult.spf.message}
-						</p>
+						<div class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+							<Markdown content={scanResult.spf.message} size="sm" />
+						</div>
+						{#if scanResult.spf.record}
+							<div
+								class="mt-2 rounded bg-neutral-100 px-2 py-1 font-mono text-[11px] break-all text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+							>
+								{scanResult.spf.record}
+							</div>
+						{/if}
 					</div>
 
 					<!-- DKIM -->
@@ -321,9 +340,16 @@ Audited with FrostMail: https://frostmail-sepia.vercel.app/diagnostic`;
 								{scanResult.dkim.status.toUpperCase()}
 							</Badge>
 						</div>
-						<p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-							{scanResult.dkim.message}
-						</p>
+						<div class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+							<Markdown content={scanResult.dkim.message} size="sm" />
+						</div>
+						{#if scanResult.dkim.record}
+							<div
+								class="mt-2 rounded bg-neutral-100 px-2 py-1 font-mono text-[11px] break-all text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+							>
+								{scanResult.dkim.record}
+							</div>
+						{/if}
 					</div>
 
 					<!-- DMARC -->
@@ -338,9 +364,16 @@ Audited with FrostMail: https://frostmail-sepia.vercel.app/diagnostic`;
 								{scanResult.dmarc.status.toUpperCase()}
 							</Badge>
 						</div>
-						<p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-							{scanResult.dmarc.message}
-						</p>
+						<div class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+							<Markdown content={scanResult.dmarc.message} size="sm" />
+						</div>
+						{#if scanResult.dmarc.record}
+							<div
+								class="mt-2 rounded bg-neutral-100 px-2 py-1 font-mono text-[11px] break-all text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+							>
+								{scanResult.dmarc.record}
+							</div>
+						{/if}
 					</div>
 				</div>
 			</div>
