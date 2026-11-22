@@ -19,10 +19,14 @@ export const auth = betterAuth({
 	database: drizzleAdapter(db, { provider: 'pg' }),
 	emailAndPassword: { enabled: true },
 	socialProviders: {
-		github: {
-			clientId: GITHUB_CLIENT_ID,
-			clientSecret: GITHUB_CLIENT_SECRET
-		}
+		...(GITHUB_CLIENT_ID && GITHUB_CLIENT_SECRET
+			? {
+					github: {
+						clientId: GITHUB_CLIENT_ID,
+						clientSecret: GITHUB_CLIENT_SECRET
+					}
+				}
+			: {})
 	},
 	plugins: [
 		sveltekitCookies(getRequestEvent) // make sure this is the last plugin in the array

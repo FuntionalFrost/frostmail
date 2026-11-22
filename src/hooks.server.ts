@@ -12,11 +12,18 @@ const handleSecurity = createSecurityHeadersHook({
 });
 
 const handleBetterAuth: Handle = async ({ event, resolve }) => {
-	const session = await auth.api.getSession({ headers: event.request.headers });
+	if (!building) {
+		try {
+			const session = await auth.api.getSession({ headers: event.request.headers });
 
-	if (session) {
-		event.locals.session = session.session;
-		event.locals.user = session.user;
+			if (session) {
+				event.locals.session = session.session;
+				event.locals.user = session.user;
+			}
+		} catch {
+			event.locals.session = null;
+			event.locals.user = null;
+		}
 	}
 
 	return svelteKitHandler({ event, resolve, auth, building });
