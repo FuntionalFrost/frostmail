@@ -21,8 +21,8 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 				event.locals.user = session.user;
 			}
 		} catch {
-			event.locals.session = null;
-			event.locals.user = null;
+			event.locals.session = undefined;
+			event.locals.user = undefined;
 		}
 	}
 
