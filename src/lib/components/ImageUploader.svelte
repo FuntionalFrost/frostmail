@@ -11,26 +11,24 @@
 </script>
 
 <div class="space-y-3 text-sm">
-	<Dropzone
-		accept="image/*"
-		maxSize={5 * 1024 * 1024}
-		multiple={false}
-		autoUpload={true}
-		endpoint="/api/assets/upload"
-		label="Drop image or browse"
-		description="PNG, JPG, WEBP, GIF, SVG up to 5 MB"
-		onsuccess={(res) => {
-			uploadError = null;
-			src = res.url;
-		}}
-		onerror={(err) => {
-			uploadError = err;
-		}}
-	/>
-
-	{#if uploadError}
-		<p class="text-sm font-semibold text-rose-500">{uploadError}</p>
-	{/if}
+	<FormField error={uploadError ?? undefined}>
+		<Dropzone
+			accept="image/*"
+			maxSize={5 * 1024 * 1024}
+			multiple={false}
+			autoUpload={true}
+			endpoint="/api/assets/upload"
+			label="Drop image or browse"
+			description="PNG, JPG, WEBP, GIF, SVG up to 5 MB"
+			onsuccess={(res) => {
+				uploadError = null;
+				src = res.url;
+			}}
+			onerror={(err) => {
+				uploadError = err;
+			}}
+		/>
+	</FormField>
 
 	<!-- Manual URL Input -->
 	<FormField label="Or External Image URL">

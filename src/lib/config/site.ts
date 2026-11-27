@@ -74,14 +74,14 @@ export const siteConfig = defineSiteConfig({
 	sitemap: {
 		changefreq: 'weekly',
 		priority: 0.9,
-		exclude: ['/demo/*', '/api/*']
+		exclude: ['/demo', '/demo/*', '/login', '/api/*']
 	},
 	robots: {
 		rules: [
 			{
 				userAgent: '*',
 				allow: ['/'],
-				disallow: ['/api/*', '/demo/*']
+				disallow: ['/api/*', '/demo', '/demo/*']
 			}
 		]
 	},

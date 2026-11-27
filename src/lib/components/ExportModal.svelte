@@ -4,8 +4,8 @@
 	import { templateToReactEmail } from '#lib/utils/reactEmailConverter.js';
 	import { templateToMjml } from '#lib/utils/mjmlGenerator.js';
 	import MjmlCodeBlock from '#lib/components/MjmlCodeBlock.svelte';
-	import { Modal, Tabs, Button, useClipboard } from 'yaxa-svelte';
-	import { Download, Copy, Check } from '@lucide/svelte';
+	import { Modal, Tabs, Button, CopyButton } from 'yaxa-svelte';
+	import { Download } from '@lucide/svelte';
 
 	interface Props {
 		open?: boolean;
@@ -15,7 +15,6 @@
 
 	type ExportTab = 'html' | 'react' | 'mjml' | 'json';
 	let activeTab = $state<ExportTab>('html');
-	const clipboard = useClipboard({ timeout: 2000 });
 
 	const tabs = [
 		{ value: 'html', label: 'HTML' },
@@ -105,15 +104,14 @@
 					<Download class="mr-1.5 h-3.5 w-3.5" />
 					Download .{activeTab === 'react' ? 'tsx' : activeTab}
 				</Button>
-				<Button color="primary" size="sm" onclick={() => clipboard.copy(currentContent)}>
-					{#if clipboard.copied}
-						<Check class="mr-1.5 h-3.5 w-3.5" />
-						Copied!
-					{:else}
-						<Copy class="mr-1.5 h-3.5 w-3.5" />
-						Copy Code
-					{/if}
-				</Button>
+				<CopyButton
+					value={currentContent}
+					variant="solid"
+					color="primary"
+					size="sm"
+					label="Copy Code"
+					copiedLabel="Copied!"
+				/>
 			</div>
 		</div>
 	</div>

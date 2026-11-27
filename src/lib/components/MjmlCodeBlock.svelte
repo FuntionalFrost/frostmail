@@ -1,8 +1,7 @@
 <!-- src/lib/components/MjmlCodeBlock.svelte -->
 <script lang="ts">
 	import { tokenizeMarkup } from '#lib/utils/mjmlHighlighter.js';
-	import { tokenizeCode } from 'yaxa-svelte';
-	import { Copy, Check } from '@lucide/svelte';
+	import { tokenizeCode, CopyButton } from 'yaxa-svelte';
 
 	interface Props {
 		code: string;
@@ -26,8 +25,6 @@
 		class: className = ''
 	}: Props = $props();
 
-	let copied = $state(false);
-
 	type UnifiedToken = {
 		text: string;
 		type: string;
@@ -44,16 +41,6 @@
 		// Use yaxa tokenizer for typescript/react/json
 		return tokenizeCode(cleanCode, lang);
 	});
-
-	async function copyCode() {
-		if (typeof navigator !== 'undefined' && navigator.clipboard) {
-			await navigator.clipboard.writeText(code);
-			copied = true;
-			setTimeout(() => {
-				copied = false;
-			}, 2000);
-		}
-	}
 </script>
 
 <div
@@ -83,20 +70,15 @@
 			</div>
 
 			{#if showCopy}
-				<button
-					type="button"
-					onclick={copyCode}
-					class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white"
-					aria-label="Copy snippet"
-				>
-					{#if copied}
-						<Check class="h-3.5 w-3.5 text-emerald-400" />
-						<span class="text-emerald-400">Copied!</span>
-					{:else}
-						<Copy class="h-3.5 w-3.5" />
-						<span>Copy</span>
-					{/if}
-				</button>
+				<CopyButton
+					value={code}
+					label="Copy"
+					copiedLabel="Copied!"
+					ariaLabel="Copy snippet"
+					variant="ghost"
+					size="xs"
+					class="text-neutral-400 hover:bg-neutral-800 hover:text-white"
+				/>
 			{/if}
 		</div>
 	{/if}
