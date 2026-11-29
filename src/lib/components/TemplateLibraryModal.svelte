@@ -92,15 +92,16 @@
 		<div class="grid max-h-96 grid-cols-1 gap-3 overflow-y-auto pt-1 sm:grid-cols-2">
 			{#each studio.savedProjects as project (project.id)}
 				{@const isActive = studio.currentProjectId === project.id}
-				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div
-					class="flex cursor-pointer flex-col justify-between rounded-xl border p-4 transition {isActive
+					class="flex flex-col justify-between rounded-xl border transition {isActive
 						? 'border-primary-500 bg-primary-50/30 dark:bg-primary-950/20'
 						: 'border-neutral-200 bg-white hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700'}"
-					onclick={() => handleSelect(project)}
 				>
-					<div class="space-y-1.5">
+					<button
+						type="button"
+						class="w-full flex-1 cursor-pointer space-y-1.5 rounded-t-xl p-4 text-left focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
+						onclick={() => handleSelect(project)}
+					>
 						<div class="flex items-start justify-between gap-2">
 							<span class="truncate text-base font-bold text-neutral-900 dark:text-neutral-100"
 								>{project.name}</span
@@ -112,10 +113,10 @@
 						<p class="truncate text-sm text-neutral-500">
 							{project.template.subject || 'No subject line'}
 						</p>
-					</div>
+					</button>
 
 					<div
-						class="mt-3 flex items-center justify-between border-t border-neutral-200 pt-3 text-sm text-neutral-600 dark:border-neutral-800 dark:text-neutral-400"
+						class="flex items-center justify-between border-t border-neutral-200 px-4 py-3 text-sm text-neutral-600 dark:border-neutral-800 dark:text-neutral-400"
 					>
 						<span>{new Date(project.updatedAt).toLocaleDateString()}</span>
 						{#if studio.savedProjects.length > 1}
@@ -123,11 +124,8 @@
 								color="error"
 								variant="ghost"
 								size="sm"
-								aria-label="Delete Template"
-								onclick={(e: MouseEvent) => {
-									e.stopPropagation();
-									studio.deleteProject(project.id);
-								}}
+								aria-label={`Delete ${project.name}`}
+								onclick={() => studio.deleteProject(project.id)}
 							>
 								<Trash2 class="h-4 w-4" />
 							</Button>
