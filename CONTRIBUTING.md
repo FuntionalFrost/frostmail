@@ -22,10 +22,10 @@ Thank you for your interest in contributing to FrostMail! As a 100% Free and Ope
 3. **Configure Environment Variables:**
    Copy `.env.example` to `.env` (or configure minimal required variables):
 
-   ```bash
+   ```env
    # Minimum local setup (Local storage mode works out of the box)
+   ORIGIN="http://localhost:5173"
    BETTER_AUTH_SECRET="your-32-char-random-secret"
-   BETTER_AUTH_URL="http://localhost:5173"
    ```
 
 4. **Start the Development Server:**

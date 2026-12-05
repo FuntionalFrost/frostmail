@@ -27,7 +27,7 @@
 	title={isLoggedIn ? 'Account Profile' : 'Sign In to FrostMail'}
 	description={isLoggedIn
 		? 'Manage your account and cloud sync preferences.'
-		: 'Sync templates across devices, audit domains, and unlock Pro email features.'}
+		: 'Sync templates across devices and save your email designs to the cloud.'}
 	size="sm"
 >
 	<div class="space-y-4 text-sm">
@@ -55,14 +55,9 @@
 				</div>
 
 				<div>
-					<Badge color={user?.tier === 'pro' ? 'primary' : 'neutral'} variant="subtle" size="sm">
-						{#if user?.tier === 'pro'}
-							<Sparkles class="mr-1 h-4 w-4" />
-							FrostMail Pro
-						{:else}
-							<User class="mr-1 h-4 w-4" />
-							Free Community Plan
-						{/if}
+					<Badge color="primary" variant="subtle" size="sm">
+						<Sparkles class="mr-1 h-4 w-4" />
+						Open Source &bull; Cloud Sync
 					</Badge>
 				</div>
 
@@ -94,14 +89,18 @@
 					By signing in, you agree to our <a
 						href="/terms"
 						class="underline hover:text-neutral-900 dark:hover:text-white"
-						target="_blank">Terms of Service</a
+						target="_blank"
 					>
+						Terms of Service
+					</a>
 					and
 					<a
 						href="/privacy"
 						class="underline hover:text-neutral-900 dark:hover:text-white"
-						target="_blank">Privacy Policy</a
-					>.
+						target="_blank"
+					>
+						Privacy Policy
+					</a>.
 				</p>
 			</div>
 		{/if}

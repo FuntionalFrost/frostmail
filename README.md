@@ -1,11 +1,11 @@
 # FrostMail ✉️
 
 > **100% Free & Open Source Visual Transactional Email Studio & Domain Deliverability Auditor**  
-> Built with **SvelteKit 2**, **Svelte 5 Runes**, **`yaxa-svelte`**, **Tailwind CSS v4**, **MJML**, **Drizzle ORM**, and **Resend**.
+> Built with **SvelteKit 3**, **Svelte 5 Runes**, **`yaxa-svelte`**, **Tailwind CSS v4**, **MJML**, **Drizzle ORM**, and **Resend**.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-frostmail--sepia.vercel.app-emerald.svg)](https://frostmail-sepia.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Svelte v5](https://img.shields.io/badge/Svelte-5.56-orange.svg)](https://svelte.dev)
+[![Svelte v5](https://img.shields.io/badge/Svelte-5.59-orange.svg)](https://svelte.dev)
 [![yaxa-svelte](https://img.shields.io/badge/yaxa--svelte-v2.13.0-red.svg)](https://yaxa.vercel.app)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.3-38bdf8.svg)](https://tailwindcss.com)
 
@@ -36,7 +36,7 @@
 
 ### 3. Authentication & Cloud Sync
 
-- **Better-Auth & Drizzle ORM**: Optional encrypted cloud sync for custom templates and account management with PostgreSQL / Neon database adapter.
+- **Better-Auth & Drizzle ORM**: Optional cloud sync for custom templates and account management with PostgreSQL / Neon database adapter.
 - **Resend Dispatch**: Send live test renders directly to your inbox with a single click.
 - **Cloudflare R2 / AWS S3**: Bring-your-own-storage for email media assets.
 
@@ -44,7 +44,7 @@
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [SvelteKit 2](https://svelte.dev/docs/kit) + [Svelte 5 Runes](https://svelte.dev/docs/svelte/overview)
+- **Framework**: [SvelteKit 3](https://svelte.dev/docs/kit) + [Svelte 5 Runes](https://svelte.dev/docs/svelte/overview)
 - **UI & Design Tokens**: [`yaxa-svelte`](https://yaxa.vercel.app) + [Tailwind CSS v4](https://tailwindcss.com)
 - **Email Engine**: [MJML](https://mjml.io) + Custom React Email AST Converter
 - **Auth & Database**: [Better-Auth](https://better-auth.com) + [Drizzle ORM](https://orm.drizzle.team) + [Neon PostgreSQL](https://neon.tech)
@@ -82,12 +82,15 @@ To enable cloud template sync, live inbox testing, and asset storage, create a `
 ```env
 # Optional: Database & Better-Auth (for cloud template sync)
 DATABASE_URL="postgresql://user:password@ep-sample.neon.tech/frostmail?sslmode=require"
+ORIGIN="http://localhost:5173"
 BETTER_AUTH_SECRET="your-32-char-random-secret"
-BETTER_AUTH_URL="http://localhost:5173"
+
+# Optional: GitHub OAuth (for GitHub Sign-In)
+GITHUB_CLIENT_ID=""
+GITHUB_CLIENT_SECRET=""
 
 # Optional: Resend API (for live test inbox dispatch)
 RESEND_API_KEY="re_xxxxxxxxxxxx"
-RESEND_FROM_EMAIL="FrostMail <onboarding@resend.dev>"
 
 # Optional: Cloudflare R2 / AWS S3 Asset Storage
 R2_ACCOUNT_ID=""

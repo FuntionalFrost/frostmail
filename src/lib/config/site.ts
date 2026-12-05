@@ -8,7 +8,7 @@ export const siteConfig = defineSiteConfig({
 		'Design responsive MJML emails, preview dynamic merge variables, audit DNS authentication records (SPF, DKIM, DMARC, MX), and dispatch test emails.',
 	url: 'https://frostmail-sepia.vercel.app',
 	email: 'devfrost@protonmail.com',
-	version: '1.0.0',
+	version: '0.0.1',
 	defaultLocale: 'en',
 	logo: '/favicon.svg',
 	author: {
@@ -21,7 +21,7 @@ export const siteConfig = defineSiteConfig({
 		license: 'MIT',
 		type: 'open-source',
 		pricingModel: 'free',
-		repositoryUrl: 'https://github.com/FuntionalFrost/',
+		repositoryUrl: 'https://github.com/FuntionalFrost/frostmail',
 		isAccessibleForFree: true,
 		badge: '100% Free & Open Source'
 	},
@@ -33,7 +33,7 @@ export const siteConfig = defineSiteConfig({
 	legal: {
 		jurisdiction: 'EU',
 		paymentProcessor: 'none',
-		adNetwork: 'ethicalads',
+		adNetwork: 'none',
 		analytics: 'none',
 		refundDays: 0,
 		dpoEmail: 'devfrost@protonmail.com',
@@ -63,7 +63,6 @@ export const siteConfig = defineSiteConfig({
 			'react email converter',
 			'resend email testing',
 			'email design tool',
-			'polar merchant of record',
 			'yaxa-svelte'
 		],
 		robots: {
@@ -90,6 +89,6 @@ export const siteConfig = defineSiteConfig({
 		{ label: 'DNS Auditor', href: '/diagnostic' }
 	],
 	socials: {
-		github: 'https://github.com/FuntionalFrost/'
+		github: 'https://github.com/FuntionalFrost/frostmail'
 	}
 });

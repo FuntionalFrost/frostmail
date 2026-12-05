@@ -59,7 +59,9 @@
 		<!-- Action Buttons -->
 		<div class="space-y-2.5 pt-2">
 			<a
-				href={siteConfig.socials?.github || 'https://github.com/FuntionalFrost'}
+				href={siteConfig.project?.repositoryUrl ||
+					siteConfig.socials?.github ||
+					'https://github.com/FuntionalFrost/frostmail'}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="block"
@@ -84,7 +86,7 @@
 			class="flex items-center justify-center gap-1.5 pt-1 text-xs text-neutral-500 dark:text-neutral-400"
 		>
 			<ShieldCheck class="h-3.5 w-3.5" />
-			<span>Self-hostable with Docker, Node, or SvelteKit adapters</span>
+			<span>Self-hostable with Vercel, Node.js, or SvelteKit adapters</span>
 		</div>
 	</div>
 </Modal>

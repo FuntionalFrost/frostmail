@@ -41,22 +41,6 @@
 			title: 'Order Receipt #8492',
 			badge: 'Transaction Confirmed',
 			subject: 'Your FrostMail order #8492 has shipped',
-			previewHtml: `
-				<div class="space-y-3 text-neutral-800">
-					<div class="flex items-center justify-between border-b border-neutral-200 pb-2.5">
-						<span class="font-extrabold text-primary-600">FrostMail Store</span>
-						<span class="font-mono text-xs text-neutral-500">Order #8492</span>
-					</div>
-					<div class="text-sm font-semibold text-neutral-900">Payment Received — €149.00</div>
-					<div class="rounded-lg bg-neutral-50 p-2.5 text-xs space-y-1.5 border border-neutral-200/80">
-						<div class="flex justify-between"><span>FrostMail Pro (Annual)</span><span class="font-semibold">€149.00</span></div>
-						<div class="flex justify-between text-neutral-500"><span>VAT (Included)</span><span>€0.00</span></div>
-					</div>
-					<div class="pt-1 text-center">
-						<span class="inline-block rounded-md bg-primary-600 px-4 py-2 text-xs font-bold text-white shadow-xs">Download Invoice (PDF)</span>
-					</div>
-				</div>
-			`,
 			mjmlCode: `<mjml>
   <mj-body background-color="#f8fafc">
     <mj-section background-color="#ffffff" border-radius="12px">
@@ -74,16 +58,6 @@
 			title: 'Welcome to FrostMail',
 			badge: 'New User Onboarding',
 			subject: 'Welcome aboard! Let’s get you started',
-			previewHtml: `
-				<div class="space-y-3 text-neutral-800 text-center">
-					<div class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-100 text-primary-600 font-black">✉</div>
-					<h3 class="text-base font-bold text-neutral-900">Welcome to FrostMail</h3>
-					<p class="text-xs text-neutral-600 leading-relaxed">Your account is ready. Build responsive, bulletproof transactional emails with zero lock-in.</p>
-					<div class="pt-2">
-						<span class="inline-block rounded-md bg-primary-600 px-4 py-2 text-xs font-bold text-white shadow-xs">Start Designing Now</span>
-					</div>
-				</div>
-			`,
 			mjmlCode: `<mjml>
   <mj-body background-color="#f8fafc">
     <mj-section background-color="#ffffff">
@@ -101,16 +75,6 @@
 			title: 'Product Changelog #24',
 			badge: 'Monthly Digest',
 			subject: 'What’s new in FrostMail: Real-Time DNS Auditing',
-			previewHtml: `
-				<div class="space-y-3 text-neutral-800">
-					<div class="inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Release v2.6</div>
-					<h3 class="text-base font-bold text-neutral-900">What’s New in FrostMail</h3>
-					<p class="text-xs text-neutral-600 leading-relaxed">AST compilation speed improvements, live JSON merge preview, and DNS-over-HTTPS diagnostics.</p>
-					<div class="pt-1">
-						<span class="inline-block rounded-md bg-neutral-900 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs">Read Full Notes</span>
-					</div>
-				</div>
-			`,
 			mjmlCode: `<mjml>
   <mj-body background-color="#f8fafc">
     <mj-section background-color="#ffffff">
@@ -177,7 +141,7 @@
 			title: '1-Click Resend Dispatch',
 			category: 'Inbox Verification',
 			description:
-				'Send live test renders straight to your actual inbox with custom sender headers and subject line overrides.'
+				'Send live test renders straight to your actual inbox with custom sender and API key overrides.'
 		},
 		{
 			icon: Layers,
@@ -191,7 +155,7 @@
 			title: '100% Client-Side Local Mode',
 			category: 'Privacy by Default',
 			description:
-				'Run completely offline in browser localStorage with a 25-step Undo/Redo stack, or connect Neon PostgreSQL for encrypted cloud sync.'
+				'Run completely offline in browser localStorage with a 25-step Undo/Redo stack, or connect Neon PostgreSQL for cloud sync.'
 		}
 	];
 </script>
@@ -223,9 +187,9 @@
 					>
 						<Inbox class="h-4.5 w-4.5" />
 					</div>
-					<span class="text-lg font-bold tracking-tight text-neutral-900 dark:text-white"
-						>FrostMail</span
-					>
+					<span class="text-lg font-bold tracking-tight text-neutral-900 dark:text-white">
+						FrostMail
+					</span>
 				</a>
 				<Badge color="primary" variant="subtle" size="sm" class="hidden sm:inline-flex">
 					MIT FOSS
@@ -236,19 +200,24 @@
 			<nav
 				class="hidden items-center gap-6 text-sm font-medium text-neutral-600 md:flex dark:text-neutral-400"
 			>
-				<a href="/editor" class="transition-colors hover:text-neutral-900 dark:hover:text-white"
-					>Studio</a
+				<a href="/editor" class="transition-colors hover:text-neutral-900 dark:hover:text-white">
+					Studio
+				</a>
+				<a
+					href="/diagnostic"
+					class="transition-colors hover:text-neutral-900 dark:hover:text-white"
 				>
-				<a href="/diagnostic" class="transition-colors hover:text-neutral-900 dark:hover:text-white"
-					>DNS Auditor</a
-				>
-				<a href="#features" class="transition-colors hover:text-neutral-900 dark:hover:text-white"
-					>Features</a
-				>
+					DNS Auditor
+				</a>
+				<a href="#features" class="transition-colors hover:text-neutral-900 dark:hover:text-white">
+					Features
+				</a>
 				<a
 					href="#architecture"
-					class="transition-colors hover:text-neutral-900 dark:hover:text-white">Self-Hosting</a
+					class="transition-colors hover:text-neutral-900 dark:hover:text-white"
 				>
+					Self-Hosting
+				</a>
 			</nav>
 
 			<!-- Right Actions -->
@@ -266,7 +235,7 @@
 				</Button>
 
 				<a
-					href="https://github.com/FuntionalFrost/"
+					href="https://github.com/FuntionalFrost/frostmail"
 					target="_blank"
 					rel="noopener noreferrer"
 					class="hidden sm:inline-flex"
@@ -444,30 +413,103 @@
 							>
 								<span
 									class="font-semibold tracking-wider text-primary-600 uppercase dark:text-primary-400"
-									>Live Visual Simulation</span
 								>
+									Live Visual Simulation
+								</span>
 								<span
 									class="rounded bg-neutral-200 px-2 py-0.5 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
-									>Responsive MJML Viewport</span
 								>
+									Responsive MJML Viewport
+								</span>
 							</div>
 
 							<!-- Rendered Email Mock Card -->
 							<div
 								class="rounded-xl border border-neutral-200 bg-white p-6 shadow-md dark:border-neutral-700/60 dark:shadow-xl"
 							>
-								{@html presetsData[previewPreset].previewHtml}
+								{#if previewPreset === 'receipt'}
+									<div class="space-y-3 text-neutral-800">
+										<div
+											class="flex items-center justify-between border-b border-neutral-200 pb-2.5"
+										>
+											<span class="font-extrabold text-primary-600">FrostMail Store</span>
+											<span class="font-mono text-xs text-neutral-500">Order #8492</span>
+										</div>
+										<div class="text-sm font-semibold text-neutral-900">
+											Payment Received — €149.00
+										</div>
+										<div
+											class="space-y-1.5 rounded-lg border border-neutral-200/80 bg-neutral-50 p-2.5 text-xs"
+										>
+											<div class="flex justify-between">
+												<span>Acme Cloud Plan (Annual)</span>
+												<span class="font-semibold">€149.00</span>
+											</div>
+											<div class="flex justify-between text-neutral-500">
+												<span>VAT (Included)</span>
+												<span>€0.00</span>
+											</div>
+										</div>
+										<div class="pt-1 text-center">
+											<span
+												class="inline-block rounded-md bg-primary-600 px-4 py-2 text-xs font-bold text-white shadow-xs"
+											>
+												Download Invoice (PDF)
+											</span>
+										</div>
+									</div>
+								{:else if previewPreset === 'welcome'}
+									<div class="space-y-3 text-center text-neutral-800">
+										<div
+											class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-100 font-black text-primary-600"
+										>
+											✉
+										</div>
+										<h3 class="text-base font-bold text-neutral-900">Welcome to FrostMail</h3>
+										<p class="text-xs leading-relaxed text-neutral-600">
+											Your account is ready. Build responsive, bulletproof transactional emails with
+											zero lock-in.
+										</p>
+										<div class="pt-2">
+											<span
+												class="inline-block rounded-md bg-primary-600 px-4 py-2 text-xs font-bold text-white shadow-xs"
+											>
+												Start Designing Now
+											</span>
+										</div>
+									</div>
+								{:else}
+									<div class="space-y-3 text-neutral-800">
+										<div
+											class="inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-emerald-800 uppercase"
+										>
+											Release v2.6
+										</div>
+										<h3 class="text-base font-bold text-neutral-900">What’s New in FrostMail</h3>
+										<p class="text-xs leading-relaxed text-neutral-600">
+											AST compilation speed improvements, live JSON merge preview, and
+											DNS-over-HTTPS diagnostics.
+										</p>
+										<div class="pt-1">
+											<span
+												class="inline-block rounded-md bg-neutral-900 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs"
+											>
+												Read Full Notes
+											</span>
+										</div>
+									</div>
+								{/if}
 							</div>
 						</div>
 
 						<div
 							class="mt-6 flex items-center justify-between border-t border-neutral-200 pt-4 text-xs text-neutral-500 dark:border-neutral-800/80 dark:text-neutral-400"
 						>
-							<span
-								>Subject: <strong class="text-neutral-800 dark:text-neutral-200"
-									>{presetsData[previewPreset].subject}</strong
-								></span
-							>
+							<span>
+								Subject: <strong class="text-neutral-800 dark:text-neutral-200">
+									{presetsData[previewPreset].subject}
+								</strong>
+							</span>
 							<a
 								href="/editor"
 								class="inline-flex items-center gap-1 font-semibold text-primary-600 hover:underline dark:text-primary-400"
@@ -595,8 +637,9 @@
 						</span>
 						<span
 							class="rounded bg-rose-100 px-2 py-0.5 font-mono text-xs font-semibold text-rose-700 dark:bg-rose-950 dark:text-rose-300"
-							>Painful</span
 						>
+							Painful
+						</span>
 					</div>
 					<MjmlCodeBlock
 						code={legacyHtmlSnippet}
@@ -623,8 +666,9 @@
 						</span>
 						<span
 							class="rounded bg-emerald-100 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-							>Modern DX</span
 						>
+							Modern DX
+						</span>
 					</div>
 					<MjmlCodeBlock
 						code={modernMjmlSnippet}
@@ -684,9 +728,9 @@
 
 						<div class="flex items-baseline gap-1.5">
 							<span class="text-4xl font-black text-neutral-900 dark:text-white">Free</span>
-							<span class="text-sm font-medium text-neutral-500 dark:text-neutral-400"
-								>/ MIT Licensed</span
-							>
+							<span class="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+								/ MIT Licensed
+							</span>
 						</div>
 
 						<div class="space-y-3 pt-2">
@@ -733,13 +777,13 @@
 
 						<div class="flex items-baseline gap-2">
 							<span class="text-4xl font-black text-neutral-900 dark:text-white">100%</span>
-							<span class="text-sm font-medium text-neutral-500 dark:text-neutral-400"
-								>Open Source</span
-							>
+							<span class="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+								Open Source
+							</span>
 						</div>
 
 						<div class="space-y-3 pt-2">
-							{#each ['Deploy with Docker, Vercel, Node, or Netlify', 'Encrypted PostgreSQL database sync (Neon/Local)', 'BYOK Resend API for 1-click test inbox delivery', 'Cloudflare R2 / AWS S3 media asset storage', 'Complete source code access with zero lock-in'] as feat (feat)}
+							{#each ['Deploy with Vercel, Node.js, or SvelteKit adapters', 'Cloud PostgreSQL database sync (Neon)', 'BYOK Resend API for 1-click test inbox delivery', 'Cloudflare R2 / AWS S3 media asset storage', 'Complete source code access with zero lock-in'] as feat (feat)}
 								<div
 									class="flex items-center gap-2.5 text-sm text-neutral-700 dark:text-neutral-300"
 								>
@@ -752,7 +796,7 @@
 
 					<div class="flex gap-2.5">
 						<a
-							href="https://github.com/FuntionalFrost/"
+							href="https://github.com/FuntionalFrost/frostmail"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="flex-1"
@@ -791,14 +835,14 @@
 						>
 							<Inbox class="h-4 w-4" />
 						</div>
-						<span class="text-base font-bold tracking-tight text-neutral-900 dark:text-white"
-							>FrostMail</span
-						>
+						<span class="text-base font-bold tracking-tight text-neutral-900 dark:text-white">
+							FrostMail
+						</span>
 						<Badge color="primary" variant="subtle" size="sm">MIT</Badge>
 					</div>
 					<p class="max-w-sm text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
 						100% Free & Open-Source Visual Transactional Email Studio & Domain Deliverability
-						Auditor. Built with SvelteKit 2, Svelte 5 Runes, MJML, and Tailwind CSS v4.
+						Auditor. Built with SvelteKit 3, Svelte 5 Runes, MJML, and Tailwind CSS v4.
 					</p>
 					<div class="text-xs text-neutral-500">&copy; 2026 FrostMail &bull; MIT Licensed</div>
 				</div>
@@ -814,28 +858,34 @@
 						<li>
 							<a
 								href="/editor"
-								class="transition-colors hover:text-neutral-900 dark:hover:text-white">Studio</a
+								class="transition-colors hover:text-neutral-900 dark:hover:text-white"
 							>
+								Studio
+							</a>
 						</li>
 						<li>
 							<a
 								href="/diagnostic"
 								class="transition-colors hover:text-neutral-900 dark:hover:text-white"
-								>DNS Auditor</a
 							>
+								DNS Auditor
+							</a>
 						</li>
 						<li>
 							<a
 								href="#features"
-								class="transition-colors hover:text-neutral-900 dark:hover:text-white">Features</a
+								class="transition-colors hover:text-neutral-900 dark:hover:text-white"
 							>
+								Features
+							</a>
 						</li>
 						<li>
 							<a
 								href="#architecture"
 								class="transition-colors hover:text-neutral-900 dark:hover:text-white"
-								>Self-Hosting</a
 							>
+								Self-Hosting
+							</a>
 						</li>
 					</ul>
 				</div>
@@ -852,28 +902,33 @@
 							<a
 								href="/privacy"
 								class="transition-colors hover:text-neutral-900 dark:hover:text-white"
-								>Privacy Policy</a
 							>
+								Privacy Policy
+							</a>
 						</li>
 						<li>
 							<a
 								href="/terms"
 								class="transition-colors hover:text-neutral-900 dark:hover:text-white"
-								>Terms of Service</a
 							>
+								Terms of Service
+							</a>
 						</li>
 						<li>
 							<a
 								href="/refunds"
 								class="transition-colors hover:text-neutral-900 dark:hover:text-white"
-								>Refund Policy</a
 							>
+								Refund Policy
+							</a>
 						</li>
 						<li>
 							<a
 								href="/impressum"
-								class="transition-colors hover:text-neutral-900 dark:hover:text-white">Impressum</a
+								class="transition-colors hover:text-neutral-900 dark:hover:text-white"
 							>
+								Impressum
+							</a>
 						</li>
 					</ul>
 				</div>
@@ -888,7 +943,7 @@
 					<ul class="space-y-2 text-xs">
 						<li>
 							<a
-								href="https://github.com/FuntionalFrost/"
+								href="https://github.com/FuntionalFrost/frostmail"
 								target="_blank"
 								rel="noopener noreferrer"
 								class="inline-flex items-center gap-1 transition-colors hover:text-neutral-900 dark:hover:text-white"
