@@ -198,7 +198,7 @@
 
 			<!-- Center Links -->
 			<nav
-				class="hidden items-center gap-6 text-sm font-medium text-neutral-600 md:flex dark:text-neutral-400"
+				class="hidden items-center gap-6 text-sm font-medium whitespace-nowrap text-neutral-600 lg:flex dark:text-neutral-400"
 			>
 				<a href="/editor" class="transition-colors hover:text-neutral-900 dark:hover:text-white">
 					Studio

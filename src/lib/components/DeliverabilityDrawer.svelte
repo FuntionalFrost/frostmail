@@ -58,7 +58,7 @@
 <Popover class="w-88 p-4">
 	{#snippet trigger()}
 		<span
-			class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-semibold transition-colors select-none {lintResult.score >=
+			class="inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold whitespace-nowrap transition-colors select-none sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-sm {lintResult.score >=
 				80 && !studio.isClippedInGmail
 				? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70'
 				: lintResult.score >= 50 && !studio.isClippedInGmail
@@ -70,11 +70,11 @@
 					class="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
 				></span>
 			{:else}
-				<ShieldAlert class="h-3.5 w-3.5" />
+				<ShieldAlert class="h-3.5 w-3.5 shrink-0" />
 			{/if}
-			<span>Spam: {lintResult.score}/100</span>
-			<span class="opacity-50">&bull;</span>
-			<span class="font-mono text-xs">{studio.emailSizeKb} KB</span>
+			<span><span class="hidden sm:inline">Spam: </span>{lintResult.score}/100</span>
+			<span class="hidden opacity-50 sm:inline">&bull;</span>
+			<span class="hidden font-mono text-xs sm:inline">{studio.emailSizeKb} KB</span>
 		</span>
 	{/snippet}
 

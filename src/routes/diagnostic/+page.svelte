@@ -139,23 +139,27 @@ Audited with FrostMail: https://frostmail-sepia.vercel.app/diagnostic`;
 	class="flex min-h-screen flex-col bg-neutral-50 text-neutral-900 transition-colors duration-200 dark:bg-neutral-950 dark:text-neutral-100"
 >
 	<header
-		class="flex h-16 items-center justify-between border-b border-neutral-200 bg-white/90 px-6 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/90"
+		class="flex h-16 items-center justify-between gap-2 border-b border-neutral-200 bg-white/90 px-4 backdrop-blur-md sm:px-6 dark:border-neutral-800 dark:bg-neutral-900/90"
 	>
-		<div class="flex items-center gap-3">
-			<a href="/" class="text-lg font-bold tracking-tight hover:opacity-80"> FrostMail </a>
+		<div class="flex min-w-0 items-center gap-2 sm:gap-3">
+			<a href="/" class="shrink-0 text-base font-bold tracking-tight hover:opacity-80 sm:text-lg">
+				FrostMail
+			</a>
 			<span
-				class="rounded bg-primary-100 px-2.5 py-0.5 text-sm font-semibold text-primary-800 dark:bg-primary-950 dark:text-primary-300"
+				class="truncate rounded bg-primary-100 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-primary-800 sm:px-2.5 sm:text-sm dark:bg-primary-950 dark:text-primary-300"
 			>
 				DNS Auditor
 			</span>
 		</div>
-		<div class="flex items-center gap-3">
+		<div class="flex shrink-0 items-center gap-2 sm:gap-3">
 			<ThemeToggle />
-			<a href="/editor">
-				<Button size="sm" variant="outline" color="neutral">
-					<Wrench class="mr-1.5 h-4 w-4" />
-					Open Email Studio
-				</Button>
+			<a
+				href="/editor"
+				class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-neutral-300 bg-transparent px-2.5 text-xs font-medium whitespace-nowrap text-neutral-800 shadow-2xs transition-colors hover:bg-neutral-100 sm:px-3 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800"
+			>
+				<Wrench class="h-3.5 w-3.5" />
+				<span class="hidden sm:inline">Open Email Studio</span>
+				<span class="sm:hidden">Studio</span>
 			</a>
 		</div>
 	</header>

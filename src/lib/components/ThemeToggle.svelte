@@ -16,6 +16,8 @@
 	{#if colorMode.isDark}
 		<Moon class="h-4.5 w-4.5 text-amber-400" />
 	{:else}
-		<Sun class="h-4.5 w-4.5 text-neutral-800 hover:text-neutral-950" />
+		<Sun
+			class="h-4.5 w-4.5 text-neutral-800 hover:text-neutral-950 dark:text-neutral-200 dark:hover:text-white"
+		/>
 	{/if}
 </Button>

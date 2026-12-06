@@ -167,39 +167,48 @@
 >
 	<!-- Top Toolbar (Responsive on mobile) -->
 	<header
-		class="flex h-14 shrink-0 items-center justify-between border-b border-neutral-200 bg-white/95 px-3 shadow-xs backdrop-blur-md transition-colors duration-200 sm:h-16 sm:px-5 dark:border-neutral-800 dark:bg-neutral-900/95"
+		class="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-neutral-200 bg-white/95 px-2.5 shadow-xs backdrop-blur-md transition-colors duration-200 sm:h-16 sm:px-5 dark:border-neutral-800 dark:bg-neutral-900/95"
 	>
 		<!-- 1. Left: Brand & Template Library Trigger -->
-		<div class="flex items-center gap-2 sm:gap-3">
-			<a href="/" class="mr-0.5 text-base font-bold tracking-tight hover:opacity-80 sm:text-lg">
+		<div class="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden sm:gap-3">
+			<a
+				href="/"
+				class="mr-0.5 shrink-0 text-sm font-bold tracking-tight hover:opacity-80 sm:text-lg"
+			>
 				FrostMail
 			</a>
 
-			<Button size="sm" color="neutral" variant="subtle" onclick={() => (isLibraryOpen = true)}>
+			<Button
+				size="sm"
+				color="neutral"
+				variant="subtle"
+				class="min-w-0 shrink overflow-hidden"
+				onclick={() => (isLibraryOpen = true)}
+			>
 				<Folder
-					class="mr-1 h-3.5 w-3.5 text-neutral-600 sm:mr-1.5 sm:h-4 sm:w-4 dark:text-neutral-400"
+					class="mr-1 h-3.5 w-3.5 shrink-0 text-neutral-600 sm:mr-1.5 sm:h-4 sm:w-4 dark:text-neutral-400"
 				/>
-				<span class="max-w-24 truncate text-xs font-medium sm:max-w-36 sm:text-sm">
+				<span class="min-w-0 truncate text-xs font-medium sm:max-w-36 sm:text-sm">
 					{studio.activeProjectName}
 				</span>
-				<ChevronDown class="ml-1 h-3 w-3 opacity-70 sm:ml-1.5 sm:h-3.5 sm:w-3.5" />
+				<ChevronDown class="ml-1 h-3 w-3 shrink-0 opacity-70 sm:ml-1.5 sm:h-3.5 sm:w-3.5" />
 			</Button>
 
 			<span
-				class="ml-0.5 flex items-center gap-1 text-xs font-medium text-neutral-600 sm:text-sm dark:text-neutral-400"
+				class="ml-0.5 hidden shrink-0 items-center gap-1 text-xs font-medium text-neutral-600 sm:flex sm:text-sm dark:text-neutral-400"
 			>
 				{#if studio.isSaved}
 					<CheckCircle2 class="h-4 w-4 text-emerald-500 sm:h-4.5 sm:w-4.5" />
-					<span class="hidden md:inline">Saved</span>
+					<span class="hidden lg:inline">Saved</span>
 				{:else}
 					<RotateCw class="h-4 w-4 animate-spin text-primary-500 sm:h-4.5 sm:w-4.5" />
-					<span class="hidden md:inline">Saving...</span>
+					<span class="hidden lg:inline">Saving...</span>
 				{/if}
 			</span>
 		</div>
 
 		<!-- 2. Center: View Mode (Canvas vs MJML) & Viewport / Dark Mode -->
-		<div class="hidden items-center gap-2 md:flex">
+		<div class="hidden items-center gap-2 lg:flex">
 			<ToggleGroup items={viewModeOptions} bind:value={currentView} size="sm" variant="outline" />
 
 			{#if currentView === 'canvas'}
@@ -227,7 +236,7 @@
 		</div>
 
 		<!-- 3. Right: Deliverability, Primary Actions & Overflow -->
-		<div class="flex items-center gap-1.5 sm:gap-2">
+		<div class="flex shrink-0 items-center gap-1 sm:gap-2">
 			<DeliverabilityDrawer />
 
 			<div class="mx-0.5 hidden h-4 w-px bg-neutral-200 sm:block dark:bg-neutral-800"></div>
@@ -267,11 +276,20 @@
 			</div>
 
 			<!-- More / Overflow Menu -->
-			<DropdownMenu items={moreMenuItems}>
+			<DropdownMenu
+				items={moreMenuItems}
+				ui={{
+					trigger:
+						'rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500'
+				}}
+			>
 				{#snippet trigger()}
-					<Button size="sm" color="neutral" variant="ghost" aria-label="More options">
+					<span
+						class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-neutral-700 transition-colors hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800"
+					>
 						<MoreHorizontal class="h-4 w-4" />
-					</Button>
+						<span class="sr-only">More options</span>
+					</span>
 				{/snippet}
 			</DropdownMenu>
 		</div>
@@ -322,8 +340,8 @@
 				? 'flex'
 				: 'hidden lg:flex'}"
 		>
-			<!-- Mobile View Switcher (visible only on mobile when on canvas pane) -->
-			<div class="mb-2 flex w-full justify-center md:hidden">
+			<!-- Mobile/Tablet View Switcher (visible when center toolbar is collapsed) -->
+			<div class="mb-2 flex w-full justify-center lg:hidden">
 				<ToggleGroup items={viewModeOptions} bind:value={currentView} size="sm" variant="outline" />
 			</div>
 
@@ -428,7 +446,7 @@
 
 	<!-- Floating Shortcut Hints Bar (Desktop only) -->
 	<div
-		class="fixed bottom-3 left-1/2 hidden -translate-x-1/2 items-center gap-3.5 rounded-full border border-neutral-300 bg-white/95 px-5 py-2 text-sm font-medium text-neutral-700 shadow-lg backdrop-blur md:flex dark:border-neutral-700 dark:bg-neutral-900/95 dark:text-neutral-200"
+		class="fixed bottom-3 left-1/2 hidden -translate-x-1/2 items-center gap-3.5 rounded-full border border-neutral-300 bg-white/95 px-5 py-2 text-sm font-medium text-neutral-700 shadow-lg backdrop-blur lg:flex dark:border-neutral-700 dark:bg-neutral-900/95 dark:text-neutral-200"
 	>
 		<span class="flex items-center gap-1.5"><Kbd size="sm" value="⌘Z" /> Undo</span>
 		<span class="text-neutral-400 dark:text-neutral-600">&bull;</span>
