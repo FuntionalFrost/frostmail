@@ -179,9 +179,9 @@
 				<Folder
 					class="mr-1 h-3.5 w-3.5 text-neutral-600 sm:mr-1.5 sm:h-4 sm:w-4 dark:text-neutral-400"
 				/>
-				<span class="max-w-24 truncate text-xs font-medium sm:max-w-36 sm:text-sm"
-					>{studio.activeProjectName}</span
-				>
+				<span class="max-w-24 truncate text-xs font-medium sm:max-w-36 sm:text-sm">
+					{studio.activeProjectName}
+				</span>
 				<ChevronDown class="ml-1 h-3 w-3 opacity-70 sm:ml-1.5 sm:h-3.5 sm:w-3.5" />
 			</Button>
 

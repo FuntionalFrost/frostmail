@@ -103,9 +103,9 @@
 						onclick={() => handleSelect(project)}
 					>
 						<div class="flex items-start justify-between gap-2">
-							<span class="truncate text-base font-bold text-neutral-900 dark:text-neutral-100"
-								>{project.name}</span
-							>
+							<span class="truncate text-base font-bold text-neutral-900 dark:text-neutral-100">
+								{project.name}
+							</span>
 							{#if isActive}
 								<Badge size="sm" color="primary" variant="subtle">Active</Badge>
 							{/if}
